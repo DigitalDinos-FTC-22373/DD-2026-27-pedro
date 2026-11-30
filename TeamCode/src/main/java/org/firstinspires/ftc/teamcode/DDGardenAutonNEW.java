@@ -23,7 +23,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 @Autonomous (preselectTeleOp = "DDTeleop")
 public class DDGardenAutonNEW extends OpMode {
     private Follower follower;
-    private BlueBarneyBot bbb;
+    private GrandpaLongneckBot glb;
     private final PoseFactory p = PoseFactory.degrees();
 
     private final Pose startPose = p.of(59, 8, 270);
@@ -84,13 +84,18 @@ public class DDGardenAutonNEW extends OpMode {
     }
 
     Command shoot = sequential(
-            instant(()->{bbb.lower();}),
-            instant(() -> {bbb.intakeOff();}),
+            instant(()->{
+                glb.lower();}),
+            instant(() -> {
+                glb.intakeOff();}),
             waitMs(500),
-            instant(() -> {bbb.shoot();}),
+            instant(() -> {
+                glb.shoot();}),
             waitMs(1000),
-            instant(() -> {bbb.lower();}),
-            instant(() -> {bbb.intakeOff();})
+            instant(() -> {
+                glb.lower();}),
+            instant(() -> {
+                glb.intakeOff();})
     );
 
 
@@ -107,7 +112,8 @@ public class DDGardenAutonNEW extends OpMode {
 
                 waitMs(2000),
 
-                instant(() -> {bbb.intakeOn();}),
+                instant(() -> {
+                    glb.intakeOn();}),
                 race(follow(follower,PreGardenToGarden()),
                         waitMs(1000)),
 
@@ -119,7 +125,8 @@ public class DDGardenAutonNEW extends OpMode {
                 race(follow(follower, StartToPark()),
                     waitMs(5000)),
 
-                instant(() -> {bbb.intakeOff();})
+                instant(() -> {
+                    glb.intakeOff();})
 
 
 
@@ -154,13 +161,13 @@ public class DDGardenAutonNEW extends OpMode {
 
     @Override
     public void init() {
-        bbb = new BlueBarneyBot();
-        bbb.init(hardwareMap);
-        bbb.arm_up();
+        glb = new GrandpaLongneckBot();
+        glb.init(hardwareMap);
+        glb.arm_up();
 //        bbb.shooterPoweradjust(-0.25);
         Scheduler.reset();
 //        bbb.setAutonDownPos();
-        bbb.resetCatapultEncoders();
+        glb.resetCatapultEncoders();
         follower = Constants.create(hardwareMap);
         follower.setPose(startPose);
         follower.update();
@@ -170,7 +177,7 @@ public class DDGardenAutonNEW extends OpMode {
 
     @Override
     public void init_loop(){
-        bbb.catapultUpdate();
+        glb.catapultUpdate();
 //        bbb.resetCatapultEncoders();
         telemetry.addLine("TUNED AUTO DOWN");
     }
@@ -182,7 +189,7 @@ public class DDGardenAutonNEW extends OpMode {
     public void loop() {
         follower.update();
         Scheduler.execute();
-        bbb.catapultUpdate();
+        glb.catapultUpdate();
 
         telemetry.addData("X", follower.pose().x());
         telemetry.addData("Y", follower.pose().y());

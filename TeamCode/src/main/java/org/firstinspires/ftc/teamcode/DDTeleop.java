@@ -18,7 +18,7 @@ public class DDTeleop extends OpMode {
     private static Pose2d NORTH_HIVE_POS_OPP = new Pose2d(85,94,0);
     private static Pose2d SOUTH_HIVE_POS_OPP = new Pose2d(85,50,0);
     private Follower follower;
-    private BlueBarneyBot bbb;
+    private GrandpaLongneckBot glb;
 
     private DDAprilTag aprilTag;
     double locked_heading;
@@ -31,16 +31,16 @@ public class DDTeleop extends OpMode {
     @Override
     public void init() {
         follower = Constants.create(hardwareMap);
-        bbb = new BlueBarneyBot();
-        bbb.init(hardwareMap);
-        bbb.arm_up();
+        glb = new GrandpaLongneckBot();
+        glb.init(hardwareMap);
+        glb.arm_up();
         aprilTag = new DDAprilTag();
         aprilTag.initAprilTag(hardwareMap);
     }
 
     @Override
     public void init_loop(){
-        bbb.catapultUpdate();
+        glb.catapultUpdate();
         if (!manual_exposure_set) {
             manual_exposure_set = aprilTag.setManualExposure(2, 225, telemetry);
         }
@@ -53,7 +53,7 @@ public class DDTeleop extends OpMode {
 
     @Override
     public void start(){
-        bbb.start();
+        glb.start();
         follower.setPose(OpModeStorage.autonomousEndPose);
         follower.update();
     }
@@ -70,7 +70,7 @@ public class DDTeleop extends OpMode {
         double targetHeading = Math.atan2(targetHivePos.getY() - follower.pose().y(),
                 targetHivePos.getX() - follower.pose().x()) + Math.PI;
 
-        if (bbb.isBlocking()) {
+        if (glb.isBlocking()) {
             if (follower.pose().y() < 72) {
                 targetHivePos = SOUTH_HIVE_POS_OPP;
             } else {
@@ -106,48 +106,60 @@ public class DDTeleop extends OpMode {
         follower.update();
 
         if (gamepad2.right_stick_y > 0.5){
-            bbb.shooterPoweradjust(-0.01);
+            glb.shooterPoweradjust(-0.01);
         }
         if (gamepad2.right_stick_y < -0.5 ){
-            bbb.shooterPoweradjust(0.01);
+            glb.shooterPoweradjust(0.01);
         }
 
-        if (gamepad1.aWasPressed()) {bbb.shoot();}
-        if (gamepad1.aWasReleased()) {bbb.lower();}
+        if (gamepad1.aWasPressed()) {
+            glb.shoot();}
+        if (gamepad1.aWasReleased()) {
+            glb.lower();}
 
-        if (gamepad1.bWasPressed()) {bbb.block();}
-        if (gamepad1.bWasReleased()) {bbb.lower();}
+        if (gamepad1.bWasPressed()) {
+            glb.block();}
+        if (gamepad1.bWasReleased()) {
+            glb.lower();}
 
         if (gamepad1.left_trigger > 0.5) {auto_aim = true;}
         else {auto_aim = false;}
 
-        if (gamepad1.xWasPressed() || gamepad2.xWasPressed()) {bbb.toggleflower();}
+        if (gamepad1.xWasPressed() || gamepad2.xWasPressed()) {
+            glb.toggleflower();}
 
-        if (gamepad1.dpadDownWasPressed() || gamepad2.dpadDownWasPressed()) {bbb.intakeOn();}
-        if (gamepad1.dpadUpWasPressed() || gamepad2.dpadUpWasPressed()) {bbb.intakeOut();}
-        if (gamepad1.dpadRightWasPressed() || gamepad2.dpadRightWasPressed()) {bbb.intakeOff();}
-        if (gamepad1.dpadLeftWasPressed() || gamepad2.dpadLeftWasPressed()) {bbb.intakeOff();}
+        if (gamepad1.dpadDownWasPressed() || gamepad2.dpadDownWasPressed()) {
+            glb.intakeOn();}
+        if (gamepad1.dpadUpWasPressed() || gamepad2.dpadUpWasPressed()) {
+            glb.intakeOut();}
+        if (gamepad1.dpadRightWasPressed() || gamepad2.dpadRightWasPressed()) {
+            glb.intakeOff();}
+        if (gamepad1.dpadLeftWasPressed() || gamepad2.dpadLeftWasPressed()) {
+            glb.intakeOff();}
 
-        if (gamepad1.right_bumper || gamepad2.right_bumper){bbb.adjustCatapultpos(2);}
-        if (gamepad1.left_bumper || gamepad2.left_bumper){bbb.adjustCatapultpos(-2);}
+        if (gamepad1.right_bumper || gamepad2.right_bumper){
+            glb.adjustCatapultpos(2);}
+        if (gamepad1.left_bumper || gamepad2.left_bumper){
+            glb.adjustCatapultpos(-2);}
 
         if(gamepad1.backWasPressed() || gamepad2.backWasPressed()){follower.setHeading(0);}
 
-        if (gamepad1.yWasPressed() || gamepad2.yWasPressed()){bbb.toggle_arm();}
+        if (gamepad1.yWasPressed() || gamepad2.yWasPressed()){
+            glb.toggle_arm();}
 
         if (gamepad1.startWasPressed() || gamepad2.startWasPressed()){
-            bbb.resetCatapultEncoders();
+            glb.resetCatapultEncoders();
         }
 
-        bbb.catapultUpdate();
+        glb.catapultUpdate();
 
-        telemetry.addData("catapult Left Position", bbb.getCatapultLPos());
-        telemetry.addData("catapult Right Position", bbb.getCatapultRPos());
+        telemetry.addData("catapult Left Position", glb.getCatapultLPos());
+        telemetry.addData("catapult Right Position", glb.getCatapultRPos());
         telemetry.addData("Follower X", follower.pose().x());
         telemetry.addData("Follower Y", follower.pose().y());
         telemetry.addData("Heading", follower.pose().heading());
         telemetry.addData("Heading locked", heading_locked);
-        telemetry.addData("shooter Power",bbb.getShooterPow());
+        telemetry.addData("shooter Power", glb.getShooterPow());
         telemetry.update();
     }
 }

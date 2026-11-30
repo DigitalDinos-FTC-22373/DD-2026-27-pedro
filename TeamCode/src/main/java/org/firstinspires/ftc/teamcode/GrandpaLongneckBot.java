@@ -1,17 +1,14 @@
 package org.firstinspires.ftc.teamcode;
 
-import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.telemetry;
-
 import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.hardware.Servo;
 
 @Config
-public class BlueBarneyBot {
+public class GrandpaLongneckBot {
 
     // CONSTANTS
     public static int CATAPULT_DOWN_POS = -30;
@@ -24,8 +21,8 @@ public class BlueBarneyBot {
     public static double FAST_P = 1.9;
     public static double SLOW_F = 550;  // Flower
     public static double SLOW_P = 0.15;
-    public static double ARM_UP_POS = 0.95;
-    public static double ARM_DOWN_POS = 0.27;
+    public static double ARM_UP_POS = 0.99;
+    public static double ARM_DOWN_POS = 0.33;
 
     public static int AUTON_DOWN_POS = -300;
 

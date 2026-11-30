@@ -5,7 +5,6 @@ import static com.pedropathing.api.Paths.line;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.instant;
 import static com.pedropathing.ivy.commands.Commands.waitMs;
-import static com.pedropathing.ivy.groups.Groups.race;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
@@ -23,7 +22,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 @Autonomous
 public class DDGardenAuton extends OpMode {
     private Follower follower;
-    private BlueBarneyBot bbb;
+    private GrandpaLongneckBot glb;
     private final PoseFactory p = PoseFactory.degrees();
 
     private final Pose startPose = p.of(59, 8, 270);
@@ -61,11 +60,14 @@ public class DDGardenAuton extends OpMode {
     }
 
     Command shoot = sequential(
-            instant(() -> {bbb.intakeOff();}),
+            instant(() -> {
+                glb.intakeOff();}),
             waitMs(500),
-            instant(() -> {bbb.shoot();}),
+            instant(() -> {
+                glb.shoot();}),
             waitMs(1000),
-            instant(() -> {bbb.lower();})
+            instant(() -> {
+                glb.lower();})
     );
 
 
@@ -106,11 +108,11 @@ public class DDGardenAuton extends OpMode {
 
     @Override
     public void init() {
-        bbb = new BlueBarneyBot();
-        bbb.init(hardwareMap);
-        bbb.arm_up();
+        glb = new GrandpaLongneckBot();
+        glb.init(hardwareMap);
+        glb.arm_up();
 //        bbb.shooterPoweradjust(-0.25);
-        bbb.resetCatapultEncoders();
+        glb.resetCatapultEncoders();
         Scheduler.reset();
 
         follower = Constants.create(hardwareMap);
@@ -121,7 +123,7 @@ public class DDGardenAuton extends OpMode {
     }
     @Override
     public void init_loop(){
-        bbb.catapultUpdate();
+        glb.catapultUpdate();
     }
 
     @Override
@@ -131,7 +133,7 @@ public class DDGardenAuton extends OpMode {
     public void loop() {
         follower.update();
         Scheduler.execute();
-        bbb.catapultUpdate();
+        glb.catapultUpdate();
 
         telemetry.addData("X", follower.pose().x());
         telemetry.addData("Y", follower.pose().y());

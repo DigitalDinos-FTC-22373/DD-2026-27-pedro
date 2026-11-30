@@ -3,7 +3,6 @@ package org.firstinspires.ftc.teamcode;
 import static com.pedropathing.api.Paths.curve;
 import static com.pedropathing.api.Paths.line;
 import static com.pedropathing.ivy.Scheduler.schedule;
-import static com.pedropathing.ivy.commands.Commands.conditional;
 import static com.pedropathing.ivy.commands.Commands.instant;
 import static com.pedropathing.ivy.commands.Commands.waitMs;
 import static com.pedropathing.ivy.groups.Groups.race;
@@ -24,7 +23,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 @Autonomous  (preselectTeleOp = "DDTeleop")
 public class DDFlowerAuton extends OpMode {
     private Follower follower;
-    private BlueBarneyBot bbb;
+    private GrandpaLongneckBot glb;
     private final PoseFactory p = PoseFactory.degrees();
 
     private final Pose startPose = p.of(59, 136, 90);
@@ -48,11 +47,14 @@ public class DDFlowerAuton extends OpMode {
     }
 
     Command shoot = sequential(
-            instant(() -> {bbb.intakeOff();}),
+            instant(() -> {
+                glb.intakeOff();}),
             waitMs(500),
-            instant(() -> {bbb.shoot();}),
+            instant(() -> {
+                glb.shoot();}),
             waitMs(1000),
-            instant(() -> {bbb.lower();})
+            instant(() -> {
+                glb.lower();})
     );
 //    Command launch = conditional(
 //            ()-> hive_up,
@@ -64,15 +66,19 @@ public class DDFlowerAuton extends OpMode {
         return sequential(
                 follow(follower, StartToShoot()),
 //                shoot,
-                instant(() -> {bbb.intakeOff();}),
-                instant(() -> {bbb.arm_down();}),
+                instant(() -> {
+                    glb.intakeOff();}),
+                instant(() -> {
+                    glb.arm_down();}),
                 race(follow(follower, ShootToFlower()),
                         waitMs(3000)),
                 waitMs(3000),
-                instant(() -> {bbb.intakeOff();}),
+                instant(() -> {
+                    glb.intakeOff();}),
                 race(follow(follower, FlowerToShoot()),
                         waitMs(3000)),
-                instant(() -> {bbb.arm_up();}),
+                instant(() -> {
+                    glb.arm_up();}),
 //                shoot,
                 follow(follower, ShootToPark())
         );
@@ -80,10 +86,10 @@ public class DDFlowerAuton extends OpMode {
 
     @Override
     public void init() {
-        bbb = new BlueBarneyBot();
-        bbb.init(hardwareMap);
-        bbb.arm_up();
-        bbb.resetCatapultEncoders();
+        glb = new GrandpaLongneckBot();
+        glb.init(hardwareMap);
+        glb.arm_up();
+        glb.resetCatapultEncoders();
         Scheduler.reset();
 
         follower = Constants.create(hardwareMap);
@@ -99,7 +105,7 @@ public class DDFlowerAuton extends OpMode {
     @Override
     public void loop() {
         follower.update();
-        bbb.catapultUpdate();
+        glb.catapultUpdate();
         Scheduler.execute();
 
         telemetry.addData("X", follower.pose().x());

@@ -23,7 +23,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 @Autonomous
 public class DDFlowerAutonNEW extends OpMode {
     private Follower follower;
-    private BlueBarneyBot bbb;
+    private GrandpaLongneckBot glb;
     private final PoseFactory p = PoseFactory.degrees();
 
     private final Pose startPose = p.of(59, 136, 90);
@@ -48,12 +48,16 @@ public class DDFlowerAutonNEW extends OpMode {
     }
 
     Command shoot = sequential(
-            instant(() -> {bbb.intakeOff();}),
+            instant(() -> {
+                glb.intakeOff();}),
             waitMs(500),
-            instant(() -> {bbb.shoot();}),
+            instant(() -> {
+                glb.shoot();}),
             waitMs(1000),
-            instant(() -> {bbb.lower();}),
-            instant(() -> {bbb.intakeOff();})
+            instant(() -> {
+                glb.lower();}),
+            instant(() -> {
+                glb.intakeOff();})
 
     );
 
@@ -61,15 +65,19 @@ public class DDFlowerAutonNEW extends OpMode {
     private Command autoRoutine() {
         return sequential(
                 shoot,
-                instant(() -> {bbb.intakeOn();}),
-                instant(() -> {bbb.arm_down();}),
+                instant(() -> {
+                    glb.intakeOn();}),
+                instant(() -> {
+                    glb.arm_down();}),
                 race(follow(follower, ShootToFlower()),
                         waitMs(3000)),
                 waitMs(3000),
-                instant(() -> {bbb.intakeOff();}),
+                instant(() -> {
+                    glb.intakeOff();}),
                 race(follow(follower, FlowerToShoot()),
                         waitMs(3000)),
-                instant(() -> {bbb.arm_up();}),
+                instant(() -> {
+                    glb.arm_up();}),
                 shoot,
                 follow(follower, ShootToPark())
         );
@@ -77,10 +85,10 @@ public class DDFlowerAutonNEW extends OpMode {
 
     @Override
     public void init() {
-        bbb = new BlueBarneyBot();
-        bbb.init(hardwareMap);
-        bbb.arm_up();
-        bbb.resetCatapultEncoders();
+        glb = new GrandpaLongneckBot();
+        glb.init(hardwareMap);
+        glb.arm_up();
+        glb.resetCatapultEncoders();
         Scheduler.reset();
 
         follower = Constants.create(hardwareMap);
@@ -96,7 +104,7 @@ public class DDFlowerAutonNEW extends OpMode {
     @Override
     public void loop() {
         follower.update();
-        bbb.catapultUpdate();
+        glb.catapultUpdate();
         Scheduler.execute();
 
         telemetry.addData("X", follower.pose().x());
