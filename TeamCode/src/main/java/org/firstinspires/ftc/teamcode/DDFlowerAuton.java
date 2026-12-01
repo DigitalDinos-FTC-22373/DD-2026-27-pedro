@@ -33,33 +33,21 @@ public class DDFlowerAuton extends OpMode {
     private final PoseFactory p = PoseFactory.degrees();
     private boolean manual_exposure_set= false;
     private final Pose startPose = p.of(60, 132, 90);
-    private final Pose startControlPose = p.of(70, 97, 0);
-    private final Pose UpPose = p.of(59, 124, 90);
     private final Pose flowerPose = p.of(48, 131.5, 90);
     private final Pose flowerControlPose = p.of(59, 100, 0);
-    private final Pose parkControlPose = p.of(50, 97, 0);
-    private final Pose parkPose = p.of(7, 113, 90);
-    private Path StartToShoot() {
-        return line(startPose, UpPose).linear(startPose, UpPose);
-    }
-    private Path UpToFlower() {
-        return curve(UpPose, flowerControlPose, flowerPose).linear(UpPose, flowerPose);
-    }
+    private final Pose parkControlPose = p.of(60, 97, 0);
+    private final Pose parkPose = p.of(11, 122, 90);
 
-    private Path FlowerToUp() {
-        return curve(flowerPose, flowerControlPose, UpPose).linear(flowerPose, UpPose);
+    private Path StartToFlower(){
+        return curve(startPose, flowerControlPose, flowerPose).linear(startPose, flowerPose);
     }
-    private Path UpToPark() {
-        return curve(UpPose, parkControlPose, parkPose).linear(UpPose, parkPose);
+    private Path FlowerToStart() {
+        return curve(flowerPose, flowerControlPose, startPose).linear(flowerPose, startPose);
     }
-
     private Path StartToPark(){
-        return curve(startPose, startControlPose, parkPose).linear(startPose,parkPose);
+        return curve(startPose, parkControlPose, parkPose).linear(startPose,parkPose);
     }
 
-    private Path StartToUp(){
-        return line(startPose,UpPose).linear(startPose,UpPose);
-    }
     Command shoot = sequential(
             instant(() -> {
                 glb.intakeOff();}),
@@ -79,23 +67,25 @@ public class DDFlowerAuton extends OpMode {
                         sequential(
                                 waitMs(1000),
                                 shoot,
-                                follow(follower, StartToUp()),
                                 instant(() -> {glb.arm_down();}),
                                 instant(() -> {glb.intakeOn();}),
-                                race(follow(follower, UpToFlower()), waitMs(3000)),
-                                waitMs(5000),
+                                race(follow(follower, StartToFlower()), waitMs(3000)),
+                                waitMs(3000),
                                 parallel(
-                                        race(follow(follower, FlowerToUp()), waitMs(1000)),
+                                        race(follow(follower, FlowerToStart()), waitMs(1000)),
                                         instant(() -> {glb.arm_up();})
                                 ),
+                                waitMs(2000),
                                 conditional(
                                         ()-> aprilTag.hiveIsUp(false),
                                         shoot,
                                         waitMs(0)
-                                ),
-                                follow(follower, UpToPark())
+                                )
                         ),
-                        follow(follower, StartToPark()))
+                        waitMs(0)
+                ),
+                follow(follower, StartToPark()),
+                instant(() -> {glb.intakeOff();})
         );
     }
 
