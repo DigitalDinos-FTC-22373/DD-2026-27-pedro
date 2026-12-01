@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode;
 import static com.pedropathing.api.Paths.curve;
 import static com.pedropathing.api.Paths.line;
 import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.commands.Commands.conditional;
 import static com.pedropathing.ivy.commands.Commands.instant;
 import static com.pedropathing.ivy.commands.Commands.waitMs;
 import static com.pedropathing.ivy.groups.Groups.race;
@@ -24,7 +25,11 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 public class DDFlowerAuton extends OpMode {
     private Follower follower;
     private GrandpaLongneckBot glb;
+
+    private DDAprilTag aprilTag;
     private final PoseFactory p = PoseFactory.degrees();
+
+    private boolean manual_exposure_set= false;
 
     private final Pose startPose = p.of(59, 136, 90);
     private final Pose shootPose = p.of(59, 124, 90);
@@ -56,31 +61,31 @@ public class DDFlowerAuton extends OpMode {
             instant(() -> {
                 glb.lower();})
     );
-//    Command launch = conditional(
-//            ()-> hive_up,
-//            bbb.lower(),
-//            bbb.shoot()
-//    );
+    Command launch = conditional(
+            ()-> aprilTag.hiveIsUp(false),
+            shoot,
+            instant(() -> {glb.block();})
+    );
 
     private Command autoRoutine() {
         return sequential(
-                follow(follower, StartToShoot()),
-//                shoot,
+//                follow(follower, StartToShoot()),
+                launch,
                 instant(() -> {
                     glb.intakeOff();}),
                 instant(() -> {
-                    glb.arm_down();}),
-                race(follow(follower, ShootToFlower()),
-                        waitMs(3000)),
-                waitMs(3000),
-                instant(() -> {
-                    glb.intakeOff();}),
-                race(follow(follower, FlowerToShoot()),
-                        waitMs(3000)),
-                instant(() -> {
-                    glb.arm_up();}),
-//                shoot,
-                follow(follower, ShootToPark())
+                    glb.arm_down();})
+//                race(follow(follower, ShootToFlower()),
+//                        waitMs(3000)),
+//                waitMs(3000),
+//                instant(() -> {
+//                    glb.intakeOff();}),
+//                race(follow(follower, FlowerToShoot()),
+//                        waitMs(3000)),
+//                instant(() -> {
+//                    glb.arm_up();}),
+////                shoot,
+//                follow(follower, ShootToPark())
         );
     }
 
@@ -88,14 +93,32 @@ public class DDFlowerAuton extends OpMode {
     public void init() {
         glb = new GrandpaLongneckBot();
         glb.init(hardwareMap);
+        aprilTag = new DDAprilTag();
+        aprilTag.initAprilTag(hardwareMap);
+        telemetry.addData("FLOWER HIVE IS UP",aprilTag.hiveIsUp(false));
         glb.arm_up();
         glb.resetCatapultEncoders();
         Scheduler.reset();
+
 
         follower = Constants.create(hardwareMap);
         follower.setPose(startPose);
         follower.update();
         telemetry.addLine("Init Complete. Good Luck Drivers!!");
+        telemetry.update();
+    }
+
+    @Override
+    public void init_loop() {
+        glb.catapultUpdate();
+        if (!manual_exposure_set) {
+            manual_exposure_set = aprilTag.setManualExposure(2, 225, telemetry);
+        } else {
+            aprilTag.detectionAprilTag(telemetry);
+            telemetry.addData("FLOWER HIVE IS UP",aprilTag.hiveIsUp(false));
+            telemetry.addData("GARDEN HIVE IS UP",aprilTag.hiveIsUp(true));
+
+        }
         telemetry.update();
     }
 
@@ -112,6 +135,7 @@ public class DDFlowerAuton extends OpMode {
         telemetry.addData("Y", follower.pose().y());
         telemetry.addData("Heading", Math.toDegrees(follower.pose().heading()));
         telemetry.addData("Follower Mode", follower.mode());
+        telemetry.addLine("V5");
         telemetry.update();
     }
 
