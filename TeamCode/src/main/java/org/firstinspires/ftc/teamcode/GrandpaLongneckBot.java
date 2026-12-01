@@ -78,7 +78,7 @@ public class GrandpaLongneckBot {
     }
 
     public void start(){
-        intake.setPower(1);
+        intake.setPower(0.6);
     }
 
     public void shoot() {
@@ -123,7 +123,7 @@ public class GrandpaLongneckBot {
         set_P = DEFAULT_P;
         setPosition = CATAPULT_DOWN_POS;
         setPosTolerance = 2;
-        intake.setPower(1);
+        intake.setPower(0.6);
         blocking = false;
     }
 
@@ -156,10 +156,10 @@ public class GrandpaLongneckBot {
     }
 
     public void intakeOn(){
-        intake.setPower(1);
+        intake.setPower(0.6);
     }
     public void intakeOut(){
-        intake.setPower(-1);
+        intake.setPower(-0.6);
     }
     public void intakeOff(){
         intake.setPower(0);

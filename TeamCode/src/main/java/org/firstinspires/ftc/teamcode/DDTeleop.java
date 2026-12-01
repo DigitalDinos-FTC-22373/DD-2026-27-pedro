@@ -39,16 +39,19 @@ public class DDTeleop extends OpMode {
     }
 
     @Override
-    public void init_loop(){
+    public void init_loop() {
         glb.catapultUpdate();
         if (!manual_exposure_set) {
             manual_exposure_set = aprilTag.setManualExposure(2, 225, telemetry);
-        }
-        else {
+        } else {
             aprilTag.detectionAprilTag(telemetry);
-        }
+            telemetry.addData("FLOWER HIVE IS UP",aprilTag.hiveIsUp(false));
+            telemetry.addData("GARDEN HIVE IS UP",aprilTag.hiveIsUp(true));
 
+        }
+        telemetry.update();
     }
+
 
 
     @Override

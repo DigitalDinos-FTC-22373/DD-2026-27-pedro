@@ -146,16 +146,27 @@ public class DDAprilTag{
                 }
             }
         }
-        telemetry.update();
+
     }   // end method telemetryAprilTag()
 
     public boolean hiveIsUp(boolean garden_side) {
-        if (garden_side) {
-            List<AprilTagDetection> currentDetections = aprilTag.getDetections();
-            for (AprilTagDetection detection : currentDetections) {
-                // Check if the object is an AprilTagSingleDetection or AprilTagClusterDetection
-                if (detection instanceof AprilTagClusterDetection) {
-                    AprilTagClusterDetection det = (AprilTagClusterDetection) detection;
+        List<AprilTagDetection> currentDetections = aprilTag.getDetections();
+        for (AprilTagDetection detection : currentDetections) {
+            // Check if the object is an AprilTagSingleDetection or AprilTagClusterDetection
+            if (detection instanceof AprilTagClusterDetection) {
+                AprilTagClusterDetection det = (AprilTagClusterDetection) detection;
+                if (garden_side) {
+                    if ((det.metadata.name == "RED AUDIENCE"
+                            || det.metadata.name == "BLUE SCORING")
+                            && Math.abs(det.ftcPose.roll) > 90) {
+                        return true;
+                    }
+                } else {
+                    if ((det.metadata.name == "RED SCORING"
+                            || det.metadata.name == "BLUE AUDIENCE")
+                            && Math.abs(det.ftcPose.roll) > 90) {
+                        return true;
+                    }
                 }
             }
         }
