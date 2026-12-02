@@ -28,10 +28,9 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 public class DDFlowerAuton extends OpMode {
     private Follower follower;
     private GrandpaLongneckBot glb;
-
     private DDAprilTag aprilTag;
+    private boolean manual_exposure_set = false;
     private final PoseFactory p = PoseFactory.degrees();
-    private boolean manual_exposure_set= false;
     private final Pose startPose = p.of(60, 132, 90);
     private final Pose flowerPose = p.of(48, 131.5, 90);
     private final Pose flowerControlPose = p.of(59, 100, 0);
@@ -49,14 +48,11 @@ public class DDFlowerAuton extends OpMode {
     }
 
     Command shoot = sequential(
-            instant(() -> {
-                glb.intakeOff();}),
+            instant(() -> {glb.intakeOff();}),
             waitMs(500),
-            instant(() -> {
-                glb.shoot();}),
+            instant(() -> {glb.shoot();}),
             waitMs(1000),
-            instant(() -> {
-                glb.lower();})
+            instant(() -> {glb.lower();})
     );
     Command waitForHive = waitUntil(() -> aprilTag.hiveIsUp(false));
     private Command autoRoutine() {
