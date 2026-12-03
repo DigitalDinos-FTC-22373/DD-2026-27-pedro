@@ -43,6 +43,9 @@ public class GrandpaLongneckBot {
     private double set_P;
     private double set_F;
     private boolean blocking;
+
+    public boolean shooting;
+
     private boolean arm_is_up;
     private boolean flower_up;
 
@@ -90,7 +93,7 @@ public class GrandpaLongneckBot {
         catapult_left.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         catapult_right.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         blocking = false;
-
+        shooting  = true;
     }
 
     public void block() {
@@ -139,8 +142,9 @@ public class GrandpaLongneckBot {
 
     public void toggle_arm(){
         if (arm_is_up){arm_down();}
-        else {arm_up();        }
+        else {arm_up();}
     }
+
 
     public boolean isBlocking(){
         return blocking;
@@ -166,13 +170,17 @@ public class GrandpaLongneckBot {
     }
 
     public void shooterPoweradjust(double inc){
-        setPower += inc;
-        catapult_left.setPower(setPower);
-        catapult_right.setPower(setPower);
-
+        FAST_P +=inc;
+    }
+    public void shooterPosAdjust(int inc){
+        CATAPULT_SHOOT_POS += inc;
     }
     public double getShooterPow(){
-        return setPower;
+        return FAST_P;
+    }
+
+    public double getshootTargetpos(){
+        return CATAPULT_SHOOT_POS;
     }
 
     public void setAutonDownPos(){
@@ -219,6 +227,13 @@ public class GrandpaLongneckBot {
                 if (set_P < 0.25) {
                     set_P = 0.32;
                 }
+            }
+        }
+
+        if (shooting){
+            if (catapult_left.getCurrentPosition() >= CATAPULT_SHOOT_POS){
+                lower();
+                shooting = false;
             }
         }
 

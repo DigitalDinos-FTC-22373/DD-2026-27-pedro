@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode;
 import com.pedropathing.controllers.PIDController;
 import com.pedropathing.follower.Follower;
+import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.ManualDrive;
@@ -108,28 +109,20 @@ public class DDTeleop extends OpMode {
         follower.manual(powers);
         follower.update();
 
-        if (gamepad2.right_stick_y > 0.5){
-            glb.shooterPoweradjust(-0.01);
-        }
-        if (gamepad2.right_stick_y < -0.5 ){
-            glb.shooterPoweradjust(0.01);
-        }
+        if (gamepad2.right_stick_y > 0.5){glb.shooterPoweradjust(-0.01);}
+        if (gamepad2.right_stick_y < -0.5 ){glb.shooterPoweradjust(0.01);}
 
-        if (gamepad1.aWasPressed()) {
-            glb.shoot();}
-        if (gamepad1.aWasReleased()) {
-            glb.lower();}
+        if (gamepad2.left_stick_y > 0.5){glb.shooterPosAdjust(-1);}
+        if (gamepad2.left_stick_y < -0.5 ){glb.shooterPosAdjust(-1);}
 
-        if (gamepad1.bWasPressed()) {
-            glb.block();}
-        if (gamepad1.bWasReleased()) {
-            glb.lower();}
+        if (gamepad1.rightTriggerWasPressed()){glb.shoot();}
+        if (gamepad1.bWasPressed()) {glb.block();}
+        if (gamepad1.bWasReleased()) {glb.lower();}
 
         if (gamepad1.left_trigger > 0.5) {auto_aim = true;}
         else {auto_aim = false;}
 
-        if (gamepad1.xWasPressed() || gamepad2.xWasPressed()) {
-            glb.toggleflower();}
+        if (gamepad1.xWasPressed()){glb.toggleflower();}
 
         if (gamepad1.dpadDownWasPressed() || gamepad2.dpadDownWasPressed()) {
             glb.intakeOn();}
@@ -147,12 +140,17 @@ public class DDTeleop extends OpMode {
 
         if(gamepad1.backWasPressed() || gamepad2.backWasPressed()){follower.setHeading(0);}
 
-        if (gamepad1.yWasPressed() || gamepad2.yWasPressed()){
-            glb.toggle_arm();}
+        if (gamepad1.yWasPressed() || gamepad2.yWasPressed()){glb.toggle_arm();}
 
-        if (gamepad1.startWasPressed() || gamepad2.startWasPressed()){
-            glb.resetCatapultEncoders();
-        }
+        if (gamepad1.startWasPressed() || gamepad2.startWasPressed()){glb.resetCatapultEncoders();}
+
+        // resets the robot's x and y position when against wall
+        if (gamepad2.xWasPressed()){
+            follower.setPose(new Pose(follower.pose().x(),135, follower.pose().heading()));}
+        if (gamepad2.aWasPressed()){
+            follower.setPose(new Pose(9,follower.pose().y(), follower.pose().heading()));}
+        if (gamepad2.bWasPressed()){
+            follower.setPose(new Pose(follower.pose().x(),9, follower.pose().heading()));}
 
         glb.catapultUpdate();
 
@@ -163,6 +161,7 @@ public class DDTeleop extends OpMode {
         telemetry.addData("Heading", follower.pose().heading());
         telemetry.addData("Heading locked", heading_locked);
         telemetry.addData("shooter Power", glb.getShooterPow());
+        telemetry.addData("shooter target position",glb.getshootTargetpos());
         telemetry.update();
     }
 }
