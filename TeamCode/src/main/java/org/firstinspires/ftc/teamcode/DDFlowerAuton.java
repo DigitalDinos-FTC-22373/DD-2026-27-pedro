@@ -32,10 +32,10 @@ public class DDFlowerAuton extends OpMode {
     private boolean manual_exposure_set = false;
     private final PoseFactory p = PoseFactory.degrees();
     private final Pose startPose = p.of(60, 132, 90);
-    private final Pose flowerPose = p.of(48, 131.5, 90);
+    private final Pose flowerPose = p.of(48, 130.5, 90);
     private final Pose flowerControlPose = p.of(59, 100, 0);
     private final Pose parkControlPose = p.of(60, 97, 0);
-    private final Pose parkPose = p.of(11, 122, 90);
+    private final Pose parkPose = p.of(11, 118, 90);
 
     private Path StartToFlower(){
         return curve(startPose, flowerControlPose, flowerPose).linear(startPose, flowerPose);
@@ -65,8 +65,8 @@ public class DDFlowerAuton extends OpMode {
                                 shoot,
                                 instant(() -> {glb.arm_down();}),
                                 instant(() -> {glb.intakeOn();}),
-                                race(follow(follower, StartToFlower()), waitMs(3000)),
-                                waitMs(3000),
+                                race(follow(follower, StartToFlower()), waitMs(2500)),
+                                waitMs(2000),
                                 parallel(
                                         race(follow(follower, FlowerToStart()), waitMs(1000)),
                                         instant(() -> {glb.arm_up();})

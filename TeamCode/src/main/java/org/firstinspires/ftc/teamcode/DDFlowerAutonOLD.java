@@ -21,7 +21,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Autonomous
-public class DDFlowerAutonNEW extends OpMode {
+public class DDFlowerAutonOLD extends OpMode {
     private Follower follower;
     private GrandpaLongneckBot glb;
     private final PoseFactory p = PoseFactory.degrees();
