@@ -51,7 +51,7 @@ public class DDTeleop extends OpMode {
 
         }
         telemetry.update();
-        telemetry.addLine("v6");
+        telemetry.addLine("v7");
     }
 
 

@@ -21,8 +21,8 @@ public class GrandpaLongneckBot {
     public static double FAST_P = 1.9;
     public static double SLOW_F = 550;  // Flower
     public static double SLOW_P = 0.15;
-    public static double ARM_UP_POS = 0.99;
-    public static double ARM_DOWN_POS = 0.33;
+    public static double ARM_UP_POS = 0.96;
+    public static double ARM_DOWN_POS = 0.39;
 
     public static int AUTON_DOWN_POS = -300;
 
