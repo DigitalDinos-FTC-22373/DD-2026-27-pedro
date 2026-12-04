@@ -51,7 +51,7 @@ public class DDTeleop extends OpMode {
 
         }
         telemetry.update();
-        telemetry.addLine("v3");
+        telemetry.addLine("v6");
     }
 
 
@@ -114,9 +114,10 @@ public class DDTeleop extends OpMode {
         if (gamepad2.right_stick_y < -0.5 ){glb.shooterPoweradjust(0.01);}
 
         if (gamepad2.left_stick_y > 0.5){glb.shooterPosAdjust(-1);}
-        if (gamepad2.left_stick_y < -0.5 ){glb.shooterPosAdjust(-1);}
+        if (gamepad2.left_stick_y < -0.5 ){glb.shooterPosAdjust(1);}
 
         if (gamepad1.rightTriggerWasPressed()){glb.shoot();}
+        if (gamepad1.rightTriggerWasReleased()) {glb.lower();}
         if (gamepad1.bWasPressed()) {glb.block();}
         if (gamepad1.bWasReleased()) {glb.lower();}
 
