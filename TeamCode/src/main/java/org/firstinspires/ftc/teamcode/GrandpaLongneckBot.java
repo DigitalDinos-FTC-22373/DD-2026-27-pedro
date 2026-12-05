@@ -27,6 +27,7 @@ public class GrandpaLongneckBot {
     public static double FLOWER_F = 505;  // Flower 550
     public static double FLOWER_P = 0.12;
 
+    // MEMBERS
     private DcMotor intake;
     private DcMotorEx catapult_left;
     private DcMotorEx catapult_right;
@@ -43,7 +44,6 @@ public class GrandpaLongneckBot {
     private boolean catapult_init = false;
 
     public void init(HardwareMap hardwareMap) {
-
         intake = hardwareMap.get(DcMotor.class, "intake");
         intake.setDirection(DcMotor.Direction.REVERSE);
         intake.setPower(0);
@@ -110,7 +110,6 @@ public class GrandpaLongneckBot {
         }
     }
 
-
     public void lower() {
         set_F = DEFAULT_F;
         set_P = DEFAULT_P;
@@ -134,7 +133,6 @@ public class GrandpaLongneckBot {
         if (arm_is_up){arm_down();}
         else {arm_up();}
     }
-
 
     public boolean isBlocking(){
         return blocking;
@@ -165,7 +163,7 @@ public class GrandpaLongneckBot {
     public void shooterPosAdjust(int inc){
         CATAPULT_SHOOT_POS += inc;
     }
-    public int getShooterPow(){
+    public double getShooterPow(){
         return FAST_P;
     }
 
@@ -185,9 +183,7 @@ public class GrandpaLongneckBot {
 
                 catapult_left.setMode(DcMotor.RunMode.RUN_TO_POSITION);
                 catapult_right.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-
                 catapult_init = false;
-
             }
     }
 
