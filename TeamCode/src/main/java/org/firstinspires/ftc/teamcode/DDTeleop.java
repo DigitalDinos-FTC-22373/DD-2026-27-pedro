@@ -1,4 +1,6 @@
 package org.firstinspires.ftc.teamcode;
+import com.acmerobotics.dashboard.FtcDashboard;
+import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.pedropathing.controllers.PIDController;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
@@ -8,6 +10,8 @@ import com.pedropathing.follower.ManualDrive;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import com.seattlesolvers.solverslib.geometry.Pose2d;
+
+import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @TeleOp
@@ -155,6 +159,12 @@ public class DDTeleop extends OpMode {
             follower.setPose(new Pose(follower.pose().x(),9, follower.pose().heading()));}
 
         glb.catapultUpdate();
+
+        FtcDashboard dashboard = FtcDashboard.getInstance();
+        Telemetry dashboardTelemetry = dashboard.getTelemetry();
+
+        dashboardTelemetry.addData("catapult position", glb.getCatapultLPos());
+        dashboardTelemetry.update();
 
         telemetry.addData("catapult Left Position", glb.getCatapultLPos());
         telemetry.addData("catapult Right Position", glb.getCatapultRPos());
