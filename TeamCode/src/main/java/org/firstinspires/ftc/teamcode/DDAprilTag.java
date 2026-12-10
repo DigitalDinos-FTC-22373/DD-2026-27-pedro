@@ -18,7 +18,6 @@ import org.firstinspires.ftc.vision.VisionPortal;
 import org.firstinspires.ftc.vision.apriltag.AprilTagClusterDetection;
 import org.firstinspires.ftc.vision.apriltag.AprilTagDetection;
 import org.firstinspires.ftc.vision.apriltag.AprilTagProcessor;
-import org.firstinspires.ftc.vision.apriltag.AprilTagSingleDetection;
 
 import java.util.List;
 import java.util.concurrent.TimeUnit;
@@ -38,18 +37,18 @@ public class DDAprilTag{
         // 1. Define the camera's physical offset from the center of your robot
         Position cameraPosition = new Position(
                 DistanceUnit.INCH,
-                -0.75,  // X: Right (+) / Left (-) offset from robot center
-                7.5,  // Y: Forward (+) / Backward (-) offset from robot center
-                13,  // Z: Up (+) / Down (-) height from the ground
+                0.5,  // X: Right (+) / Left (-) offset from robot center
+                -6.0,  // Y: Forward (+) / Backward (-) offset from robot center
+                11,  // Z: Up (+) / Down (-) height from the ground
                 0     // Acquisition time (leave as 0)
         );
 
         // 2. Define the camera's physical rotation
         YawPitchRollAngles cameraOrientation = new YawPitchRollAngles(
                 AngleUnit.DEGREES,
-                0.0,   // Yaw: Counter-clockwise (+) / Clockwise (-) turn
-                0.0,   // Pitch: Tilted up (+) / Tilted down (-)
-                180.0, // Roll: 180 for upside down, 90 or -90 for sideways
+                180.0,   // Yaw: Counter-clockwise (+) / Clockwise (-) turn
+                64.0,   // Pitch: Tilted up (+) / Tilted down (-)
+                0, // Roll: 180 for upside down, 90 or -90 for sideways
                 0      // Acquisition time (leave as 0)
         );
 
@@ -142,6 +141,7 @@ public class DDAprilTag{
                     // inherited from the superclass and so it lives in both places.
                     telemetry.addLine(String.format("XYZ %6.1f %6.1f %6.1f  (inch)", detection.ftcPose.x, detection.ftcPose.y, detection.ftcPose.z));
                     telemetry.addLine(String.format("PRY %6.1f %6.1f %6.1f  (deg)", detection.ftcPose.pitch, detection.ftcPose.roll, detection.ftcPose.yaw));
+                    telemetry.addLine(String.format("bearing %6.1f  (deg)", detection.ftcPose.bearing));
                     telemetry.addLine(String.format("RBE %6.1f %6.1f %6.1f  (inch, deg, deg)", detection.ftcPose.range, detection.ftcPose.bearing, detection.ftcPose.elevation));
                 }
             }
@@ -158,13 +158,13 @@ public class DDAprilTag{
                 if (garden_side) {
                     if ((det.metadata.name == "RED AUDIENCE"
                             || det.metadata.name == "BLUE SCORING")
-                            && Math.abs(det.ftcPose.roll) > 90) {
+                            && Math.abs(det.ftcPose.roll) < 90) {
                         return true;
                     }
                 } else {
                     if ((det.metadata.name == "RED SCORING"
                             || det.metadata.name == "BLUE AUDIENCE")
-                            && Math.abs(det.ftcPose.roll) > 90) {
+                            && Math.abs(det.ftcPose.roll) < 90) {
                         return true;
                     }
                 }
@@ -214,7 +214,29 @@ public class DDAprilTag{
         telemetry.update();
         return true;
     }
+
+
+    public double nearestTagBearing(){
+        double closest_range = 999;
+        double closest_bearing = 100;
+        List<AprilTagDetection> currentDetections = aprilTag.getDetections();
+        for (AprilTagDetection detection : currentDetections) {
+            // Check if the object is an AprilTagSingleDetection or AprilTagClusterDetection
+            if (detection instanceof AprilTagClusterDetection) {
+                AprilTagClusterDetection det = (AprilTagClusterDetection) detection;
+                if( det.ftcPose.range < closest_range){
+                    closest_bearing = det.ftcPose.bearing;
+                }
+            }
+        }
+        return closest_bearing;
+    }
+
+    public void stopStreaming(){
+        visionPortal.stopStreaming();
+    }
+    public void startStreaming(){
+        visionPortal.resumeStreaming();
+    }
 }
-
-
 // hello
