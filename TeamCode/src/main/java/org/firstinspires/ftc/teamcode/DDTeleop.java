@@ -31,14 +31,23 @@ public class DDTeleop extends OpMode {
     private boolean auto_aim;
 
     private boolean manual_exposure_set= false;
-    private final PIDController headingController = new PIDController(2.0, 0.0, 0.1);
+    private final PIDController headingController = new PIDController(1.0, 0.0, 0.2);
+
+    private boolean tag_bearing_receieved = false;
+
+    private double aprilTagBearing = 555;
+
+    private double targetHeading = 1000;
+    private String batteryLevel;
 
     @Override
     public void init() {
         follower = Constants.create(hardwareMap);
         glb = new GrandpaLongneckBot();
         glb.init(hardwareMap);
+
         glb.arm_up();
+
         aprilTag = new DDAprilTag();
         aprilTag.initAprilTag(hardwareMap);
     }
@@ -52,10 +61,10 @@ public class DDTeleop extends OpMode {
             aprilTag.detectionAprilTag(telemetry);
             telemetry.addData("FLOWER HIVE IS UP",aprilTag.hiveIsUp(false));
             telemetry.addData("GARDEN HIVE IS UP",aprilTag.hiveIsUp(true));
-
+            aprilTag.stopStreaming();
         }
         telemetry.update();
-        telemetry.addLine("v7");
+        telemetry.addLine("v12");
     }
 
 
@@ -70,14 +79,18 @@ public class DDTeleop extends OpMode {
 
     @Override
     public void loop() {
+
+        targetHeading = 0;
         Pose2d targetHivePos;
         if (follower.pose().y() < 72) {
             targetHivePos = SOUTH_HIVE_POS;
         } else {
             targetHivePos = NORTH_HIVE_POS;
         }
-        double targetHeading = Math.atan2(targetHivePos.getY() - follower.pose().y(),
-                targetHivePos.getX() - follower.pose().x()) + Math.PI;
+//        if (!tag_bearing_receieved) {
+            targetHeading = Math.atan2(targetHivePos.getY() - follower.pose().y(),
+                    targetHivePos.getX() - follower.pose().x()) + Math.PI;
+//        }
 
         if (glb.isBlocking()) {
             if (follower.pose().y() < 72) {
@@ -87,8 +100,16 @@ public class DDTeleop extends OpMode {
             }
             targetHeading = Math.atan2(targetHivePos.getY() - follower.pose().y(),
                     targetHivePos.getX() - follower.pose().x());
-
         }
+
+//        if (!tag_bearing_receieved) {
+//            aprilTagBearing = aprilTag.nearestTagBearing();
+//            if (aprilTagBearing < 90) {
+//                //            targetHeading = follower.pose().heading() + aprilTagBearing;
+//                aprilTag.stopStreaming();
+//                tag_bearing_receieved = true;
+//            }
+//        }
 
         if (Math.hypot(gamepad1.right_stick_x, gamepad1.right_stick_y) > 0.4) {
             targetHeading = Math.atan2(-gamepad1.right_stick_x, -gamepad1.right_stick_y);
@@ -114,19 +135,41 @@ public class DDTeleop extends OpMode {
         follower.manual(powers);
         follower.update();
 
-        if (gamepad2.right_stick_y > 0.5){glb.shooterPoweradjust(-0.01);}
-        if (gamepad2.right_stick_y < -0.5 ){glb.shooterPoweradjust(0.01);}
+//        if (gamepad2.right_stick_y > 0.5){glb.shooterPoweradjust(-0.01);}
+//        if (gamepad2.right_stick_y < -0.5 ){glb.shooterPoweradjust(0.01);}
+//
+//        if (gamepad2.left_stick_y > 0.5){glb.shooterPosAdjust(-1);}
+//        if (gamepad2.left_stick_y < -0.5 ){glb.shooterPosAdjust(1);}
 
-        if (gamepad2.left_stick_y > 0.5){glb.shooterPosAdjust(-1);}
-        if (gamepad2.left_stick_y < -0.5 ){glb.shooterPosAdjust(1);}
-
-        if (gamepad1.rightTriggerWasPressed()){glb.shoot();}
+        if (gamepad1.rightTriggerWasPressed()){
+//            double voltage = glb.getVoltage();
+//            if (voltage <= 13.00 && voltage > 11.00) {
+//                glb.shoot();
+//                batteryLevel = "normal";
+//            }
+//            if (voltage <= 11.00 ){
+//                glb.highPowershoot();
+//                batteryLevel = "low";
+//            }
+//            if (voltage > 13.00){
+//                glb.lowPowerShoot();
+//                batteryLevel = "high";
+//            }
+            glb.shoot();
+        }
         if (gamepad1.rightTriggerWasReleased()) {glb.lower();}
         if (gamepad1.bWasPressed()) {glb.block();}
         if (gamepad1.bWasReleased()) {glb.lower();}
 
-        if (gamepad1.left_trigger > 0.5) {auto_aim = true;}
-        else {auto_aim = false;}
+        if (gamepad1.left_trigger > 0.5) {
+            auto_aim = true;
+//            aprilTag.startStreaming();
+            tag_bearing_receieved = false;
+        }
+        else {
+            auto_aim = false;
+//            aprilTag.stopStreaming();
+        }
 
         if (gamepad1.xWasPressed()){glb.toggleflower();}
 
@@ -164,6 +207,7 @@ public class DDTeleop extends OpMode {
         Telemetry dashboardTelemetry = dashboard.getTelemetry();
 
         dashboardTelemetry.addData("catapult position", glb.getCatapultLPos());
+        glb.getMotorCurrentTelemetry(dashboardTelemetry);
         dashboardTelemetry.update();
 
         telemetry.addData("catapult Left Position", glb.getCatapultLPos());
@@ -174,6 +218,9 @@ public class DDTeleop extends OpMode {
         telemetry.addData("Heading locked", heading_locked);
         telemetry.addData("shooter Power", glb.getShooterPow());
         telemetry.addData("shooter target position",glb.getshootTargetpos());
+        telemetry.addData("april tag bearing", aprilTagBearing);
+        telemetry.addData("target heading", targetHeading);
+//        telemetry.addData("battery level", batteryLevel);
         telemetry.update();
     }
 }
