@@ -68,10 +68,17 @@ public class DDFlowerAuton extends OpMode {
                                 race(follow(follower, StartToFlower()), waitMs(2500)),
                                 waitMs(2000),
                                 parallel(
-                                        race(follow(follower, FlowerToStart()), waitMs(1000)),
-                                        instant(() -> {glb.arm_up();})
+                                        race(follow(follower, FlowerToStart()), waitMs(2500)),
+                                        instant(() -> {glb.arm_up();}),
+                                        sequential(
+                                                waitMs(600),
+                                                instant(() ->glb.intakeOut()),
+                                                waitMs(300),
+                                                instant(() -> glb.intakeOff())
+                                        )
                                 ),
                                 waitMs(2000),
+
                                 conditional(
                                         ()-> aprilTag.hiveIsUp(false),
                                         shoot,
@@ -131,7 +138,7 @@ public class DDFlowerAuton extends OpMode {
         telemetry.addData("Y", follower.pose().y());
         telemetry.addData("Heading", Math.toDegrees(follower.pose().heading()));
         telemetry.addData("Follower Mode", follower.mode());
-        telemetry.addLine("V5");
+        telemetry.addLine("V6");
         telemetry.update();
     }
 
