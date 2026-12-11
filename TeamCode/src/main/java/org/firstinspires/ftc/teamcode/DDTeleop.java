@@ -25,20 +25,20 @@ public class DDTeleop extends OpMode {
     private Follower follower;
     private GrandpaLongneckBot glb;
 
-    private DDAprilTag aprilTag;
+//    private DDAprilTag aprilTag;
     double locked_heading;
     private boolean heading_locked;
     private boolean auto_aim;
 
-    private boolean manual_exposure_set= false;
+//    private boolean manual_exposure_set= false;
     private final PIDController headingController = new PIDController(1.0, 0.0, 0.2);
 
-    private boolean tag_bearing_receieved = false;
+//    private boolean tag_bearing_receieved = false;
 
-    private double aprilTagBearing = 555;
+//    private double aprilTagBearing = 555;
 
     private double targetHeading = 1000;
-    private String batteryLevel;
+//    private String batteryLevel;
 
     @Override
     public void init() {
@@ -48,23 +48,23 @@ public class DDTeleop extends OpMode {
 
         glb.arm_up();
 
-        aprilTag = new DDAprilTag();
-        aprilTag.initAprilTag(hardwareMap);
+//        aprilTag = new DDAprilTag();
+//        aprilTag.initAprilTag(hardwareMap);
     }
 
     @Override
     public void init_loop() {
         glb.catapultUpdate();
-        if (!manual_exposure_set) {
-            manual_exposure_set = aprilTag.setManualExposure(2, 225, telemetry);
-        } else {
-            aprilTag.detectionAprilTag(telemetry);
-            telemetry.addData("FLOWER HIVE IS UP",aprilTag.hiveIsUp(false));
-            telemetry.addData("GARDEN HIVE IS UP",aprilTag.hiveIsUp(true));
-            aprilTag.stopStreaming();
-        }
-        telemetry.update();
+//        if (!manual_exposure_set) {
+//            manual_exposure_set = aprilTag.setManualExposure(2, 225, telemetry);
+//        } else {
+//            aprilTag.detectionAprilTag(telemetry);
+//            telemetry.addData("FLOWER HIVE IS UP",aprilTag.hiveIsUp(false));
+//            telemetry.addData("GARDEN HIVE IS UP",aprilTag.hiveIsUp(true));
+//            aprilTag.stopStreaming();
+//        }
         telemetry.addLine("v12");
+        telemetry.update();
     }
 
 
@@ -164,7 +164,7 @@ public class DDTeleop extends OpMode {
         if (gamepad1.left_trigger > 0.5) {
             auto_aim = true;
 //            aprilTag.startStreaming();
-            tag_bearing_receieved = false;
+//            tag_bearing_receieved = false;
         }
         else {
             auto_aim = false;
@@ -203,22 +203,22 @@ public class DDTeleop extends OpMode {
 
         glb.catapultUpdate();
 
-        FtcDashboard dashboard = FtcDashboard.getInstance();
-        Telemetry dashboardTelemetry = dashboard.getTelemetry();
-
-        dashboardTelemetry.addData("catapult position", glb.getCatapultLPos());
-        glb.getMotorCurrentTelemetry(dashboardTelemetry);
-        dashboardTelemetry.update();
-
-        telemetry.addData("catapult Left Position", glb.getCatapultLPos());
-        telemetry.addData("catapult Right Position", glb.getCatapultRPos());
+//        FtcDashboard dashboard = FtcDashboard.getInstance();
+//        Telemetry dashboardTelemetry = dashboard.getTelemetry();
+//
+//        dashboardTelemetry.addData("catapult position", glb.getCatapultLPos());
+//        glb.getMotorCurrentTelemetry(dashboardTelemetry);
+//        dashboardTelemetry.update();
+//
+//        telemetry.addData("catapult Left Position", glb.getCatapultLPos());
+//        telemetry.addData("catapult Right Position", glb.getCatapultRPos());
         telemetry.addData("Follower X", follower.pose().x());
         telemetry.addData("Follower Y", follower.pose().y());
         telemetry.addData("Heading", follower.pose().heading());
-        telemetry.addData("Heading locked", heading_locked);
+//        telemetry.addData("Heading locked", heading_locked);
         telemetry.addData("shooter Power", glb.getShooterPow());
         telemetry.addData("shooter target position",glb.getshootTargetpos());
-        telemetry.addData("april tag bearing", aprilTagBearing);
+//        telemetry.addData("april tag bearing", aprilTagBearing);
         telemetry.addData("target heading", targetHeading);
 //        telemetry.addData("battery level", batteryLevel);
         telemetry.update();
