@@ -44,7 +44,7 @@ public class DDGardenAutonNEWwithAprilTag extends OpMode {
     private final Pose upPose = p.of(59,12,270);
     private final Pose flowerControlPose = p.of(25, 56, 0);
     private final Pose parkControlPose = p.of(8, 48, 0);
-    private final Pose parkPose = p.of(10, 93, 0);
+    private final Pose parkPose = p.of(10, 90, 0);
     private Path StartToShoot() {
         return line(startPose, shootPose).linear(startPose, shootPose);
     }

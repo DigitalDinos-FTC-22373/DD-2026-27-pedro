@@ -21,7 +21,7 @@ public class GrandpaLongneckBot {
 
     public static int CATAPULT_LOW_POWER_SHOOT_POS = 190;
     public static int CATAPULT_BLOCK_POS = 250;
-    public static int CATAPULT_FLOWER_POS = 245; //220
+    public static int CATAPULT_FLOWER_POS = 240; //220
     public static double DEFAULT_P = 0.7;  // Lowering and blocking
     public static double DEFAULT_F = 300;
     public static double FAST_F = 400; // Shooting
